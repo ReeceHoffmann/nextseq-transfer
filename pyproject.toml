@@ -9,8 +9,10 @@ description = "NextSeq 1000 NFS transfer service"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
+    "alembic>=1.18.5",
     "click>=8.2",
     "pydantic-settings>=2.10",
+    "sqlalchemy>=2.0.51",
     "structlog>=25.4",
 ]
 
