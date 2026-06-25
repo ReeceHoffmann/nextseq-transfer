@@ -1,0 +1,15 @@
+[tools]
+python = "3.12"
+uv = "latest"
+
+[tasks.test]
+description = "Run the Python test suite"
+run = "uv run --group dev pytest"
+
+[tasks.lint]
+description = "Run Ruff lint checks"
+run = "uv run --group dev ruff check ."
+
+[tasks.format]
+description = "Format Python files with Ruff"
+run = "uv run --group dev ruff format ."

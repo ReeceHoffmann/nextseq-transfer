@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "nextseq-transfer"
+version = "0.1.0"
+description = "NextSeq 1000 NFS transfer service"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "click>=8.2",
+    "pydantic-settings>=2.10",
+    "structlog>=25.4",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.12",
+]
+
+[project.scripts]
+nextseq-transfer = "nextseq_transfer.cli:entry"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/nextseq_transfer"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
